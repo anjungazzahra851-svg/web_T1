@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <title>Login SITTA-UT</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar"> 
+    <div class="brand"><div class="dot"></div> SITTA - Universitas Terbuka</div>
+    <div class="right">
+  <span class="small">Portal Mahasiswa</span>
+  <button id="btnToggleTheme" class="btn" style="margin-left:8px;">🌙</button>
+</div>
+
+  </header>
+
+  <div class="center">
+    <div class="login-wrap">
+      <div class="card login-card">
+        <img src="img/ut2.png" alt="Logo UT" class="logo-ut">
+
+        <h2>Masuk ke SITTA-UT</h2>
+
+        <form id="loginForm" class="form" autocomplete="off">
+          <div>
+            <label for="email">Email</label>
+            <input id="email" class="input" type="email" placeholder="email@ut.ac.id" required />
+          </div>
+
+          <div>
+            <label for="password">Password</label>
+            <input id="password" class="input" type="password" placeholder="Kata sandi" required />
+          </div>
+
+          <div class="row-between">
+            <button type="submit" class="btn primary">Login</button>
+            <div>
+              <button type="button" id="btnForgot" class="btn link">Lupa Password?</button>
+              <button type="button" id="btnRegister" class="btn link">Daftar</button>
+            </div>
+          </div>
+        </form>
+
+        <p class="form-note">Contoh: <strong>rina@ut.ac.id</strong> / <strong>rina123</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Lupa Password -->
+  <div id="modalForgot" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button data-close class="close">&times;</button>
+      <h3>Lupa Password</h3>
+      <p class="small muted">Masukkan email untuk menerima instruksi reset (simulasi).</p>
+      <input id="forgotEmail" class="input" placeholder="email@ut.ac.id" />
+      <div style="margin-top:12px;text-align:right;">
+        <button data-close class="btn">Batal</button>
+        <button id="sendForgot" class="btn primary">Kirim</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Register -->
+  <div id="modalRegister" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button data-close class="close">&times;</button>
+      <h3>Daftar Akun Baru</h3>
+      <p class="small muted">Pendaftaran disimulasikan (tidak tersimpan permanen).</p>
+      <input id="regEmail" class="input" placeholder="Email" />
+      <input id="regPass" class="input" placeholder="Password" style="margin-top:8px;" />
+      <div style="margin-top:12px;text-align:right;">
+        <button data-close class="btn">Batal</button>
+        <button id="btnDoRegister" class="btn primary">Daftar</button>
+      </div>
+    </div>
+  </div>
+
+<script src="js/theme.js"></script>
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+
+</body>
+</html>

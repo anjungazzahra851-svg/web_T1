@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <title>Stok Bahan Ajar</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .cover-img {
+      width: 60px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid #ddd;
+    }
+    @media (max-width:600px){
+      .cover-img { width:45px; height:60px; }
+      table th, table td { font-size:0.8rem; }
+    }
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <h2>Stok Bahan Ajar</h2>
+  <div class="topbar-right">
+    <a href="dashboard.html" class="btn link">Kembali</a>
+    <button id="btnToggleTheme" class="btn">🌙</button>
+  </div>
+</header>
+
+
+<div class="container">
+  <div class="card">
+    <table class="table" id="stokTable">
+      <thead>
+        <tr>
+          <th>Cover</th>
+          <th>Kode Lokasi</th>
+          <th>Kode Barang</th>
+          <th>Nama Barang</th>
+          <th>Jenis</th>
+          <th>Edisi</th>
+          <th>Stok</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <h3>Tambah Data Baru</h3>
+    <div class="form-inline">
+      <input id="newKode" placeholder="Kode Barang">
+      <input id="newNama" placeholder="Nama Barang">
+      <input id="newStok" type="number" placeholder="Stok">
+      <button id="btnAdd" class="btn primary">Tambah</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/theme.js"></script>
+<script src="js/data.js"></script>
+<script src="js/stok.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

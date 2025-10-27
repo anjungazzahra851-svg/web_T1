@@ -1,0 +1,372 @@
+/* css/style.css — Tema UT (biru + kuning) | responsive hybrid style */
+
+/* Tema gelap */
+body.dark-mode {
+  --bg: #121212;
+  --text: #e0e0e0;
+  --text-muted: #aaa; /* [UBAH DARK MODE] */
+  --card-bg: #1e1e1e;
+  --topbar-bg: #1a1a1a;
+  --topbar-text: #ffffff;  /* [EDIT] biar teks Portal Mahasiswa kontras di dark mode */
+  --btn-primary-bg: #FFD200;
+  --btn-primary-text: #0f172a;
+}
+
+body.dark-mode .table th,
+body.dark-mode .table td {
+  color: #e0e0e0;       /* teks jadi terang */
+  border-color: #444;    /* garis tabel terlihat */
+  background: #1e1e1e;   /* sel tabel ikut gelap */
+}
+
+/* Dark mode untuk result-card (tracking) */
+body.dark-mode .result-card {
+  background: #1e1e1e;
+  color: #e0e0e0;
+  border: 1px solid #333;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+  overflow-wrap: break-word; /* teks panjang wrap */
+  word-break: break-word;    /* tambahan untuk browser lama */
+}
+
+body.dark-mode .result-card dt {
+  color: #FFD200;             /* highlight label */
+}
+
+body.dark-mode .result-card dd {
+  color: #e0e0e0;             /* isi tetap terang */
+}
+
+body.dark-mode .result-card ul li {
+  border-bottom: 1px solid #333;
+  padding: 4px 0;
+}
+body.dark-mode .btn.primary,
+body.dark-mode .btn.link,
+body.dark-mode #btnLogout {
+  background: #E6C200;        /* sedikit lebih redup dari kuning terang */
+  color: #0f172a;             /* teks tetap gelap */
+  border: 1px solid #444;     /* border gelap untuk kontras */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4); /* shadow gelap supaya tombol lebih jelas */
+}
+/* UT Palette */
+:root{
+  --ut-blue: #003399;
+  --ut-yellow: #FFD200;
+  --muted:var(--text-muted);
+  --card-bg: #fff;
+  --shadow: 0 8px 30px rgba(2,6,23,0.06);
+  --radius: 10px;
+  --max-width: 1100px;
+}
+
+/* Reset & base */
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial; }
+html,body{height:100%}
+body {
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+
+.topbar {
+  background: var(--topbar-bg);
+  color: var(--topbar-text);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  border-bottom: 3px solid #FFD200; /* garis kuning UT tetap */
+}
+
+.btn.primary {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+}
+
+:root {
+  /* UT Palette (terang) */
+  --bg: #f6f8fb;
+  --text: #102a43;
+  --card-bg: #fff;
+  --topbar-bg: #0055A5;
+  --topbar-text: #fff;
+  --btn-primary-bg: #FFD200;
+  --btn-primary-text: #0f172a;
+}
+
+/* Layout helpers */
+.container { max-width: var(--max-width); margin: 22px auto; padding: 18px; }
+.center { display:flex; align-items:center; justify-content:center; min-height: calc(100vh - 40px); padding: 18px; }
+.card { background: var(--card-bg); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; }
+
+/* Topbar */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background: #0055A5;
+  color: var(--topbar-text);    /* [EDIT] agar adaptif terang/gelap */
+  border-bottom: 3px solid #FFD200;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.brand .dot { width:12px; height:12px; background:var(--ut-yellow); border-radius:50%; box-shadow: 0 1px 0 rgba(0,0,0,0.08); }
+.topbar .right { display:flex; gap:10px; align-items:center; }
+/* Buttons */
+.btn { padding:8px 12px; border-radius:8px; border:none; cursor:pointer; font-weight:600; }
+.btn.primary {
+  background: #FFD200;          /* kuning cerah */
+  color: #0f172a;               /* teks gelap */
+  border: 1px solid #e6d200;   /* border tipis untuk batas */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15); /* shadow lembut */
+  text-decoration: none;  /* hilangkan garis bawah */
+  line-height: 1.2;
+  
+  padding: 6px 10px;       /* lebih compact */
+  font-size: 0.9rem;       /* sedikit lebih kecil */
+  line-height: 1.1;        /* rapatkan tinggi tombol */
+  border-radius: 8px;
+  min-width: 120px;        /* optional: atur lebar minimum */
+}
+
+.btn.primary:hover {
+  background: #FFCC00;          /* hover sedikit lebih gelap */
+}
+/* Hilangkan underline untuk semua tombol */
+.btn {
+  text-decoration: none;  /* hapus garis bawah */
+}
+
+.btn:hover {
+  text-decoration: none;  /* tetap hilang saat hover */
+}
+
+.btn.link { background:#FFD200; color:#0f172a; padding:6px 12px; border-radius:6px; font-weight:600; }
+.btn.link:hover { background:#ffcc00; }
+
+/* Login card */
+.login-wrap { width:420px; max-width:92%; }
+.login-card { padding:28px; border-radius:12px; }
+.logo-ut {
+  width: 80px;              
+  display: block;
+  margin: 0 auto 10px auto;
+}
+.login-card h2 { text-align:center; margin-bottom:10px; color:var(--ut-blue); font-size:1.4rem; }
+.form { display:flex; flex-direction:column; gap:12px; margin-top:6px; }
+.form label { font-size:0.9rem; color:var(--muted); }
+.input {
+  width: 100%;                   /* biar lebar penuh */
+  padding: 12px 14px;            /* lebih longgar */
+  border-radius: 10px;           /* sudut lebih halus */
+  border: 1px solid #dce7f5;     /* garis lebih lembut */
+  background: #f0f6ff;           /* biru muda seperti contoh */
+  font-size: 0.95rem;
+  color: #0f172a;
+  transition: all 0.2s ease;
+}
+
+.input:focus {
+  border-color: #0055A5;         /* saat diklik, biru tua khas UT */
+  box-shadow: 0 0 0 3px rgba(0,85,165,0.15);
+  outline: none;
+}
+.form label {
+  font-size: 0.95rem;
+  color: #0f172a;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.form-note { font-size:0.9rem; color:var(--muted); text-align:center; margin-top:8px; }
+
+/* small link row */
+.row-between { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+
+/* Dashboard grid */
+.grid-2 { display:grid; grid-template-columns: 240px 1fr; gap:18px; align-items:start; }
+.menu { background:#fff; padding:12px; border-radius:10px; box-shadow: var(--shadow); }
+.menu a { display:block; padding:8px 10px; color:var(--ut-blue); text-decoration:none; border-radius:8px; margin-bottom:6px; font-weight:600; }
+.menu a:hover { background: #f1f6ff; }
+
+/* Summary cards */
+.summary-grid { display:flex; gap:12px; margin-top:8px; flex-wrap:wrap; }
+/* Perkuat tampilan summary-card di mode terang */
+.summary-card {
+  background: linear-gradient(180deg,#ffffff,#f8fbff);
+  padding:12px;
+  border-radius:10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08); /* shadow sedikit lebih gelap */
+  border: 1px solid #dde4f0; /* border tipis biar kotak kelihatan */
+}
+/* Dark mode untuk summary cards (dashboard) */
+body.dark-mode .summary-card {
+  background: #1e1e1e;       /* kotak gelap */
+  color: #e0e0e0;            /* teks utama terang */
+  border: 1px solid #333;    /* garis batas agar jelas */
+  box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+}
+
+body.dark-mode .summary-card .number {
+  color: #FFD200;            /* angka total lebih kontras */
+}
+/* --- Perbaikan form di dark mode --- */
+body.dark-mode .form label {
+  color: #e0e0e0;   /* teks label jadi terang */
+}
+
+body.dark-mode .input {
+  background: #2a2a2a;       /* kotak input agak gelap */
+  border: 1px solid #444;    /* garis pembatas jelas */
+  color: #ffffff;            /* isi teks putih */
+}
+
+body.dark-mode .input:focus {
+  border-color: #FFD200;     /* fokus: garis kuning UT */
+  box-shadow: 0 0 0 3px rgba(255, 210, 0, 0.2);
+}
+
+/* Table */
+.table { width:100%; border-collapse:collapse; margin-top:12px; background: #fff; border-radius:8px; overflow:hidden; }
+.table th, .table td { padding:10px 12px; text-align:left; border-bottom:1px solid #eef4ff; font-size:0.95rem; }
+.table thead th { background:linear-gradient(90deg,#f2f7ff,#ffffff); color:var(--ut-blue); }
+
+/* Card small */
+.small-card { padding:12px; border-radius:10px; background:linear-gradient(180deg,#ffffff,#fbfdff); box-shadow:var(--shadow); }
+
+/* Forms inline */
+.form-inline { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+
+/* Modal */
+.modal { position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(2,6,23,0.5); z-index:50; }
+.modal-content { background: #fff; width: 420px; max-width:95%; border-radius:12px; padding:18px; box-shadow: 0 18px 50px rgba(2,6,23,0.25); }
+.modal .close { position:absolute; right:14px; top:12px; background:transparent; border:none; font-size:20px; cursor:pointer; }
+
+/* tracking result */
+/* tracking result */
+.result-card { 
+  margin-top:12px; 
+  padding:12px; 
+  border-radius:10px; 
+  background: #fff; 
+  border: 1px solid #ddd; 
+  box-shadow: var(--shadow); 
+  overflow-wrap: break-word; 
+  word-break: break-word; 
+}
+
+/* List di dalam result-card */
+.result-card ul {
+  padding-left: 20px; 
+  margin: 0;
+  list-style-position: outside;
+}
+
+.result-card ul li {
+  margin-bottom: 6px;
+  border-bottom: 1px solid #ddd;
+  padding: 4px 0;
+}
+
+/* Dark mode list */
+body.dark-mode .result-card ul li {
+  border-bottom: 1px solid #333;
+}
+
+/* responsive */
+@media (max-width:900px){
+  .grid-2 { grid-template-columns: 1fr; }
+  .topbar { flex-direction:column; align-items:flex-start; gap:10px; padding:12px; }
+  .login-wrap{ width:92% }
+  .container { padding:12px; }
+}
+
+/* helpers */
+.txt-center { text-align:center; }
+.muted { color: var(--text-muted); font-size:0.95rem; } /* [UBAH DARK MODE] */
+.small {
+  font-size:0.85rem;
+  color:#ffffff;
+}
+   /* [UBAH DARK MODE] */
+
+/* --- Highlight untuk sapaan di dashboard --- */
+.greeting-text {
+  font-weight: 700;         /* lebih tebal */
+  color: #0f172a;           /* warna gelap */
+  font-size: 1rem;          /* sedikit lebih besar dari teks biasa */
+}
+
+.topbar {
+  background: #fdfdfd;      /* tetap cerah */
+  color: #0f172a;
+}
+
+@media (max-width:600px){
+  .greeting-text {
+    font-size: 0.95rem;     /* sedikit disesuaikan untuk HP */
+  }
+}
+/* --- TOPBAR UT STYLE --- */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background: #0055A5;          /* Biru khas UT */
+  color: #ffffff;
+  border-bottom: 3px solid #FFD200;  /* Garis kuning UT */
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* Teks sapaan pengguna */
+.greeting-text {
+  font-weight: 700;
+  color: var(--text);/* [UBAH DARK MODE] */
+  font-size: 1rem;
+  margin-right: 10px;
+}
+
+/* Tombol logout */
+#btnLogout {
+  background: #FFD200;
+  color: #0f172a;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+#btnLogout:hover {
+  background: #ffcc00;
+}
+
+/* Responsif */
+@media (max-width: 600px) {
+  .greeting-text {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+  }
+  .topbar div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+}
+
+
